@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Your CV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1 id="greeting">Welcome!</h1>
+    <form id="upload-form">
+      <label for="cv-input" class="file-label">
+        <span id="file-name">Choose a file (PDF, DOC, DOCX)</span>
+        <input type="file" id="cv-input" name="cv" accept=".pdf,.doc,.docx" required />
+      </label>
+      <button type="submit" id="upload-btn">Upload CV</button>
+    </form>
+    <p id="status-message"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
