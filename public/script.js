@@ -1,5 +1,6 @@
 const params = new URLSearchParams(window.location.search);
 const name = params.get('name');
+const email = params.get('email');
 
 document.getElementById('greeting').textContent = name
   ? `Welcome, ${name}!`
@@ -24,9 +25,16 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
+  if (!email) {
+    statusMessage.textContent = 'No email found in the link. Please use the link you were sent.';
+    statusMessage.className = 'error';
+    return;
+  }
+
   const formData = new FormData();
   formData.append('cv', fileInput.files[0]);
   formData.append('name', name || 'Unknown');
+  formData.append('email', email);
 
   uploadBtn.disabled = true;
   statusMessage.textContent = 'Uploading...';
@@ -42,7 +50,7 @@ form.addEventListener('submit', async (event) => {
     if (result.success) {
       statusMessage.textContent = result.ghlNotified
         ? 'CV uploaded successfully!'
-        : 'CV uploaded successfully! (GoHighLevel notification pending)';
+        : 'CV uploaded successfully! (GoHighLevel workflow notification pending)';
       statusMessage.className = 'success';
       form.reset();
       fileNameLabel.textContent = 'Choose a file (PDF, DOC, DOCX)';

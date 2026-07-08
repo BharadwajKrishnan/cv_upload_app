@@ -3,17 +3,12 @@ require('dotenv').config();
 const express = require('express');
 const multer = require('multer');
 const path = require('path');
-const fs = require('fs');
-const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
-const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || `http://localhost:${PORT}`;
+const GHL_API_BASE = 'https://services.leadconnectorhq.com';
+const GHL_API_VERSION = '2021-07-28';
+const GHL_API_TOKEN = process.env.GHL_API_TOKEN;
 const GHL_WEBHOOK_URL = process.env.GHL_WEBHOOK_URL;
-
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
-if (!fs.existsSync(UPLOAD_DIR)) {
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-}
 
 const ALLOWED_MIME_TYPES = new Set([
   'application/pdf',
@@ -21,18 +16,9 @@ const ALLOWED_MIME_TYPES = new Set([
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ]);
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, UPLOAD_DIR),
-  filename: (req, file, cb) => {
-    const safeExt = path.extname(file.originalname).toLowerCase();
-    const uniqueName = `${Date.now()}-${crypto.randomUUID()}${safeExt}`;
-    cb(null, uniqueName);
-  },
-});
-
 const upload = multer({
-  storage,
-  limits: { fileSize: 5 * 1024 * 1024 },
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 4 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
       return cb(new Error('Only PDF, DOC, or DOCX files are allowed.'));
@@ -41,9 +27,51 @@ const upload = multer({
   },
 });
 
+async function uploadCvToGhlMedia(file) {
+  const formData = new FormData();
+  formData.append('file', new Blob([file.buffer], { type: file.mimetype }), file.originalname);
+  formData.append('name', file.originalname);
+
+  const response = await fetch(`${GHL_API_BASE}/medias/upload-file`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${GHL_API_TOKEN}`,
+      Version: GHL_API_VERSION,
+    },
+    body: formData,
+  });
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.message || `GHL media upload failed with status ${response.status}`);
+  }
+  return data;
+}
+
+async function notifyGhlWorkflow({ name, email, fileUrl, fileId }) {
+  if (!GHL_WEBHOOK_URL) {
+    console.warn('GHL_WEBHOOK_URL is not set; skipping workflow notification.');
+    return false;
+  }
+
+  try {
+    const response = await fetch(GHL_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, fileUrl, fileId }),
+    });
+    if (!response.ok) {
+      console.error(`GHL webhook responded with status ${response.status}`);
+    }
+    return response.ok;
+  } catch (err) {
+    console.error('Failed to notify GHL webhook:', err.message);
+    return false;
+  }
+}
+
 const app = express();
 app.use(express.static(path.join(__dirname, 'public')));
-app.use('/uploads', express.static(UPLOAD_DIR));
 
 app.post('/upload', (req, res) => {
   upload.single('cv')(req, res, async (err) => {
@@ -55,31 +83,26 @@ app.post('/upload', (req, res) => {
     }
 
     const name = req.body.name || 'Unknown';
-    const fileUrl = `${PUBLIC_BASE_URL}/uploads/${req.file.filename}`;
-
-    let ghlNotified = false;
-    if (GHL_WEBHOOK_URL) {
-      try {
-        const response = await fetch(GHL_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, fileUrl, filename: req.file.filename }),
-        });
-        ghlNotified = response.ok;
-        if (!response.ok) {
-          console.error(`GHL webhook responded with status ${response.status}`);
-        }
-      } catch (webhookErr) {
-        console.error('Failed to notify GHL webhook:', webhookErr.message);
-      }
-    } else {
-      console.warn('GHL_WEBHOOK_URL is not set; skipping GHL notification.');
+    const email = req.body.email;
+    if (!email) {
+      return res.status(400).json({ success: false, error: 'Email is required.' });
     }
 
-    res.json({ success: true, filename: req.file.filename, ghlNotified });
+    try {
+      const { fileId, url } = await uploadCvToGhlMedia(req.file);
+      const ghlNotified = await notifyGhlWorkflow({ name, email, fileUrl: url, fileId });
+      res.json({ success: true, ghlNotified });
+    } catch (ghlErr) {
+      console.error('GHL integration error:', ghlErr.message);
+      res.status(502).json({ success: false, error: 'Failed to store CV in GoHighLevel.' });
+    }
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
