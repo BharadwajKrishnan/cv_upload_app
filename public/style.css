@@ -172,11 +172,13 @@ body {
   min-height: 1.2em;
 }
 
-#status-message.success {
+#status-message.success,
+#slot-status-message.success {
   color: #34d399;
 }
 
-#status-message.error {
+#status-message.error,
+#slot-status-message.error {
   color: #f87171;
 }
 
@@ -219,6 +221,182 @@ body {
   font-size: 0.8rem;
 }
 
+.hidden {
+  display: none;
+}
+
+.loading-state {
+  padding: 80px 0;
+  color: #b6b3c2;
+  font-size: 0.95rem;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.status-pill {
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #c9c6d4;
+  margin-bottom: 24px;
+}
+
+.status-pill.success {
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #34d399;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.criteria-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+.criteria-list li {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+  color: #d1d5db;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.criteria-list li strong {
+  color: #ffffff;
+}
+
+.criteria-number {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.25);
+  color: #c4b5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.btn-outline {
+  display: block;
+  text-align: center;
+  border: 1px solid #7c3aed;
+  color: #c4b5fd;
+  background: transparent;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(124, 58, 237, 0.1);
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.slot-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.slot-day {
+  color: #a78bfa;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 8px;
+}
+
+.slot-time {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.slot-tz {
+  color: #8b8798;
+  font-size: 0.8rem;
+  margin: 0 0 16px;
+}
+
+.slot-btn {
+  width: 100%;
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slot-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.checklist li {
+  color: #d1d5db;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  padding-left: 26px;
+  position: relative;
+}
+
+.checklist li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #34d399;
+  font-weight: 700;
+}
+
+.checklist li strong {
+  color: #ffffff;
+}
+
 @media (max-width: 600px) {
   .headline {
     font-size: 1.8rem;
@@ -228,5 +406,9 @@ body {
     flex-direction: column;
     gap: 8px;
     text-align: center;
+  }
+
+  .slots-grid {
+    grid-template-columns: 1fr;
   }
 }

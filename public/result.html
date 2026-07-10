@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bewerbungs-Status</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">♥ <span>EXP</span></div>
+    <div class="secure-badge">Bewerbungs-Status</div>
+  </header>
+
+  <main class="content">
+    <div id="loading-state" class="loading-state">
+      <div class="spinner"></div>
+      <p>Wir prüfen deinen CV — das dauert normalerweise nur wenige Minuten.</p>
+    </div>
+
+    <div id="rejected-state" class="hidden">
+      <p class="status-pill">STATUS: PRÜFUNG ABGESCHLOSSEN</p>
+      <h1 class="headline">Danke für deinen CV — aktuell können wir nicht fortfahren.</h1>
+      <p class="subheadline">
+        Wir haben deinen CV sorgfältig geprüft. Nach aktuellem Stand erfüllt deine Bewerbung
+        <strong>eines der folgenden Kriterien nicht:</strong>
+      </p>
+
+      <div class="card">
+        <h2 class="card-title">Voraussetzungen für das Interview</h2>
+        <ul class="criteria-list">
+          <li>
+            <span class="criteria-number">1</span>
+            <span><strong>Abgeschlossene Ausbildung als Physiotherapeut</strong> in deinem
+              Heimatland (aus dem CV erkennbar, z.&nbsp;B. Abschluss oder Berufserfahrung).</span>
+          </li>
+          <li>
+            <span class="criteria-number">2</span>
+            <span><strong>Deutschkenntnisse auf B1- oder B2-Niveau</strong> (Zertifikat oder
+              laufender Kurs im CV erwähnt).</span>
+          </li>
+        </ul>
+        <a id="reupload-link" class="btn-outline" href="#">
+          War dein CV nicht aktuell? Aktualisierten CV erneut hochladen →
+        </a>
+      </div>
+
+      <p class="privacy-note">
+        Häufigster Grund: Der CV war veraltet und Ausbildung oder Sprachniveau waren
+        <strong>nicht erkennbar.</strong> Wenn beides auf dich zutrifft, lade einfach eine
+        aktualisierte Version hoch — wir prüfen sie erneut. Bei Fragen erreichst du uns jederzeit
+        per E-Mail.
+      </p>
+    </div>
+
+    <div id="shortlisted-state" class="hidden">
+      <p class="status-pill success">✓ SHORTLIST · INTERVIEW BESTÄTIGT</p>
+      <h1 class="headline">
+        Glückwunsch — du bist auf der <span class="accent">Shortlist für das Interview.</span>
+      </h1>
+      <p class="subheadline">
+        Dein CV hat überzeugt. Jetzt fehlt nur noch dein Interview mit der Klinik.
+        <strong>Wähle deinen Slot:</strong>
+      </p>
+
+      <div class="card">
+        <h2 class="card-title">Deine Interview-Slots (per Zoom)</h2>
+        <div class="slots-grid">
+          <div class="slot-card">
+            <p class="slot-day">MONTAG</p>
+            <p class="slot-time">17:00 Uhr</p>
+            <p class="slot-tz">CET · deutsche Zeit</p>
+            <button type="button" class="slot-btn" data-slot="Montag 17:00 Uhr CET">
+              Diesen Slot wählen
+            </button>
+          </div>
+          <div class="slot-card">
+            <p class="slot-day">MITTWOCH</p>
+            <p class="slot-time">17:00 Uhr</p>
+            <p class="slot-tz">CET · deutsche Zeit</p>
+            <button type="button" class="slot-btn" data-slot="Mittwoch 17:00 Uhr CET">
+              Diesen Slot wählen
+            </button>
+          </div>
+        </div>
+
+        <p id="slot-status-message"></p>
+
+        <ul class="checklist">
+          <li><strong>Der Zoom-Link ist bereits an deine E-Mail gesendet.</strong> Kein Link im
+            Postfach? Prüfe den Spam-Ordner.</li>
+          <li>Sei <strong>mindestens 5 Minuten vor Beginn</strong> im Zoom-Raum — Pünktlichkeit
+            zählt bei deutschen Arbeitgebern doppelt.</li>
+          <li>Ruhiger Ort, stabile Verbindung, Kamera an. <strong>Das Gespräch ist deine Chance —
+            nutze sie.</strong></li>
+        </ul>
+      </div>
+
+      <p class="scarcity-note">
+        <span class="dot">●</span> Nur noch 4 Plätze — wer seinen Slot nicht wahrnimmt, gibt ihn
+        automatisch an den nächsten Kandidaten frei.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© Exponential Scaling · exposcaling.de</span>
+    <span>Impressum · Datenschutz</span>
+  </footer>
+
+  <script src="result.js"></script>
+</body>
+</html>

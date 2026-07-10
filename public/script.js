@@ -46,12 +46,11 @@ form.addEventListener('submit', async (event) => {
     const result = await response.json();
 
     if (result.success) {
-      statusMessage.textContent = result.ghlNotified
-        ? 'CV erfolgreich hochgeladen!'
-        : 'CV erfolgreich hochgeladen! (Benachrichtigung an GoHighLevel steht noch aus)';
+      statusMessage.textContent = 'CV erfolgreich hochgeladen! Weiterleitung...';
       statusMessage.className = 'success';
-      form.reset();
-      fileNameLabel.textContent = DEFAULT_DROPZONE_LABEL;
+      const resultParams = new URLSearchParams({ name: name || 'Unknown', email });
+      window.location.href = `/result.html?${resultParams.toString()}`;
+      return;
     } else {
       statusMessage.textContent = result.error || 'Upload fehlgeschlagen.';
       statusMessage.className = 'error';
