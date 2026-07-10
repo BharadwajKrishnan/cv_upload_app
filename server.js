@@ -152,18 +152,25 @@ app.post('/upload', (req, res) => {
       return res.status(400).json({ success: false, error: 'Email is required.' });
     }
 
+    let fileId;
+    let url;
     try {
-      const { fileId, url } = await uploadCvToGhlMedia(req.file);
-      const ghlNotified = await notifyGhlWorkflow({ name, email, fileUrl: url, fileId });
+      ({ fileId, url } = await uploadCvToGhlMedia(req.file));
+    } catch (mediaErr) {
+      console.error('GHL media upload error:', mediaErr.message);
+      return res.status(502).json({ success: false, error: 'Failed to store CV in GoHighLevel.' });
+    }
 
+    const ghlNotified = await notifyGhlWorkflow({ name, email, fileUrl: url, fileId });
+
+    try {
       const contact = await upsertContact(name, email);
       await addTags(contact.id, [STATUS_TAGS.PENDING]);
-
-      res.json({ success: true, ghlNotified });
-    } catch (ghlErr) {
-      console.error('GHL integration error:', ghlErr.message);
-      res.status(502).json({ success: false, error: 'Failed to store CV in GoHighLevel.' });
+    } catch (trackingErr) {
+      console.error('GHL status-tracking error (non-fatal):', trackingErr.message);
     }
+
+    res.json({ success: true, ghlNotified });
   });
 });
 
