@@ -2,16 +2,14 @@ const params = new URLSearchParams(window.location.search);
 const name = params.get('name');
 const email = params.get('email');
 
-document.getElementById('greeting').textContent = name
-  ? `Welcome, ${name}!`
-  : 'Welcome!';
-
 const fileInput = document.getElementById('cv-input');
 const fileNameLabel = document.getElementById('file-name');
+const DEFAULT_DROPZONE_LABEL = 'CV hier hochladen';
+
 fileInput.addEventListener('change', () => {
   fileNameLabel.textContent = fileInput.files[0]
     ? fileInput.files[0].name
-    : 'Choose a file (PDF, DOC, DOCX)';
+    : DEFAULT_DROPZONE_LABEL;
 });
 
 const form = document.getElementById('upload-form');
@@ -26,7 +24,7 @@ form.addEventListener('submit', async (event) => {
   }
 
   if (!email) {
-    statusMessage.textContent = 'No email found in the link. Please use the link you were sent.';
+    statusMessage.textContent = 'Keine E-Mail im Link gefunden. Bitte nutze den dir zugesandten Link.';
     statusMessage.className = 'error';
     return;
   }
@@ -37,7 +35,7 @@ form.addEventListener('submit', async (event) => {
   formData.append('email', email);
 
   uploadBtn.disabled = true;
-  statusMessage.textContent = 'Uploading...';
+  statusMessage.textContent = 'Wird hochgeladen...';
   statusMessage.className = '';
 
   try {
@@ -49,17 +47,17 @@ form.addEventListener('submit', async (event) => {
 
     if (result.success) {
       statusMessage.textContent = result.ghlNotified
-        ? 'CV uploaded successfully!'
-        : 'CV uploaded successfully! (GoHighLevel workflow notification pending)';
+        ? 'CV erfolgreich hochgeladen!'
+        : 'CV erfolgreich hochgeladen! (Benachrichtigung an GoHighLevel steht noch aus)';
       statusMessage.className = 'success';
       form.reset();
-      fileNameLabel.textContent = 'Choose a file (PDF, DOC, DOCX)';
+      fileNameLabel.textContent = DEFAULT_DROPZONE_LABEL;
     } else {
-      statusMessage.textContent = result.error || 'Upload failed.';
+      statusMessage.textContent = result.error || 'Upload fehlgeschlagen.';
       statusMessage.className = 'error';
     }
   } catch (err) {
-    statusMessage.textContent = 'Something went wrong. Please try again.';
+    statusMessage.textContent = 'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
     statusMessage.className = 'error';
   } finally {
     uploadBtn.disabled = false;

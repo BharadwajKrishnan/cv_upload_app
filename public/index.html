@@ -1,23 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upload Your CV</title>
+  <title>Lade deinen CV hoch — dein Interview wartet.</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="card">
-    <h1 id="greeting">Welcome!</h1>
-    <form id="upload-form">
-      <label for="cv-input" class="file-label">
-        <span id="file-name">Choose a file (PDF, DOC, DOCX)</span>
-        <input type="file" id="cv-input" name="cv" accept=".pdf,.doc,.docx" required />
-      </label>
-      <button type="submit" id="upload-btn">Upload CV</button>
-    </form>
-    <p id="status-message"></p>
+  <div class="scarcity-bar">
+    Nur noch <strong>4 offene Stellen</strong> — sobald sie vergeben sind, wird diese Seite deaktiviert.
+  </div>
+
+  <header class="site-header">
+    <div class="logo">♥ <span>EXP</span></div>
+    <div class="secure-badge">Sichere Übertragung</div>
+  </header>
+
+  <main class="content">
+    <p class="step-label">SCHRITT 3 VON 3 · DU BIST QUALIFIZIERT</p>
+    <h1 class="headline">
+      Lade deinen CV hoch — <span class="accent">dein Interview wartet.</span>
+    </h1>
+    <p class="subheadline">
+      Physiotherapeut + B1/B2 Deutsch ✓ Jetzt trennen dich 2 Minuten von deinem Interview mit einer
+      deutschen Klinik: <strong>€2.800/Monat</strong> vor der Anerkennung — <strong>€3.300 danach</strong>.
+    </p>
+
+    <div class="card">
+      <form id="upload-form">
+        <label for="cv-input" class="dropzone">
+          <span class="dropzone-title" id="file-name">CV hier hochladen</span>
+          <span class="dropzone-subtitle">PDF oder Word — muss nicht perfekt sein</span>
+          <input type="file" id="cv-input" name="cv" accept=".pdf,.doc,.docx" required />
+        </label>
+
+        <button type="submit" id="upload-btn">
+          Jetzt CV hochladen &amp; Interview-Slot sichern →
+        </button>
+
+        <p class="checks">
+          ✓ Dauert 2 Minuten &nbsp; ✓ Kein Motivationsschreiben &nbsp; ✓ 100&nbsp;% kostenlos
+        </p>
+
+        <p class="queue-note">
+          Interview-Slots werden in der Reihenfolge der Uploads vergeben — dein Upload = dein Platz
+          in der Warteschlange.
+        </p>
+
+        <p id="status-message"></p>
+      </form>
+    </div>
+
+    <p class="privacy-note">
+      Dein CV geht ausschließlich an unser Recruiting-Team und die Partner-Klinik. Keine Weitergabe,
+      kein Spam. <strong>DSGVO-konform.</strong>
+    </p>
+
+    <p class="scarcity-note">
+      <span class="dot">●</span> Wir rekrutieren weltweit — die ersten Interviews laufen bereits.
+      <strong>Wenn die 4 Stellen vergeben sind, ist die Bewerbung geschlossen</strong> und der nächste
+      Start ist ungewiss.
+    </p>
   </main>
+
+  <footer class="site-footer">
+    <span>© Exponential Scaling · exposcaling.de</span>
+    <span>Impressum · Datenschutz</span>
+  </footer>
 
   <script src="script.js"></script>
 </body>
